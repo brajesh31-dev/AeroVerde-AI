@@ -48,20 +48,20 @@ AeroVerde AI combines modeled air-quality forecasts, indicative particulate-base
 
 The following URLs are published by the browser-and-showcase workflow after successful Chromium checks. They use the actual built React interface, without invented readings or personal profiles.
 
-| Desktop | Mobile |
-| --- | --- |
+| Desktop                                                                            | Mobile                                                                            |
+| ---------------------------------------------------------------------------------- | --------------------------------------------------------------------------------- |
 | [English](https://brajesh31-dev.github.io/AeroVerde-AI/screenshots/desktop-en.png) | [English](https://brajesh31-dev.github.io/AeroVerde-AI/screenshots/mobile-en.png) |
-| [Hindi](https://brajesh31-dev.github.io/AeroVerde-AI/screenshots/desktop-hi.png) | [Hindi](https://brajesh31-dev.github.io/AeroVerde-AI/screenshots/mobile-hi.png) |
+| [Hindi](https://brajesh31-dev.github.io/AeroVerde-AI/screenshots/desktop-hi.png)   | [Hindi](https://brajesh31-dev.github.io/AeroVerde-AI/screenshots/mobile-hi.png)   |
 
 [Capture source and workflow](https://brajesh31-dev.github.io/AeroVerde-AI/capture.json)
 
 ## Architecture
 
-| Workspace | Responsibility |
-| --- | --- |
-| `web/` | React, Vite, Tailwind CSS, accessible UI and bilingual copy |
+| Workspace | Responsibility                                                       |
+| --------- | -------------------------------------------------------------------- |
+| `web/`    | React, Vite, Tailwind CSS, accessible UI and bilingual copy          |
 | `server/` | Express API, Open-Meteo providers, validation, rate limits, planning |
-| `shared/` | Zod contracts, common types, environmental constants |
+| `shared/` | Zod contracts, common types, environmental constants                 |
 
 ```mermaid
 flowchart TD
@@ -95,25 +95,25 @@ Open http://localhost:8080. For development run `npm run dev:server` and `npm ru
 
 Copy `.env.example` to `.env` if needed. For a production container, configure environment variables in the hosting service. Keep any API key server-side and never commit it.
 
-| Variable | Purpose |
-| --- | --- |
-| PORT | HTTP port, default 8080 |
-| HOST | Bind address, default 0.0.0.0 |
-| NODE_ENV | Runtime environment |
-| LOG_LEVEL | Structured logging level |
-| WEB_DIST_DIR | Built frontend directory |
-| GEMINI_API_KEY | Optional provider credential |
-| GEMINI_MODEL / GEMINI_MODELS | Optional model selection |
-| GEMINI_THINKING_LEVEL | Optional reasoning effort |
+| Variable                     | Purpose                       |
+| ---------------------------- | ----------------------------- |
+| PORT                         | HTTP port, default 8080       |
+| HOST                         | Bind address, default 0.0.0.0 |
+| NODE_ENV                     | Runtime environment           |
+| LOG_LEVEL                    | Structured logging level      |
+| WEB_DIST_DIR                 | Built frontend directory      |
+| GEMINI_API_KEY               | Optional provider credential  |
+| GEMINI_MODEL / GEMINI_MODELS | Optional model selection      |
+| GEMINI_THINKING_LEVEL        | Optional reasoning effort     |
 
 ## API
 
-| Method | Endpoint |
-| --- | --- |
-| GET | /api/health |
-| GET | /api/geocode?q=Delhi |
-| GET | /api/air?lat=28.65&lon=77.23 |
-| POST | /api/plan |
+| Method | Endpoint                     |
+| ------ | ---------------------------- |
+| GET    | /api/health                  |
+| GET    | /api/geocode?q=Delhi         |
+| GET    | /api/air?lat=28.65&lon=77.23 |
+| POST   | /api/plan                    |
 
 The shared profile schema defines the request. Only literal boolean `geminiConsent: true` permits a configured external generator. See [API reference](docs/API_REFERENCE.md).
 
@@ -146,23 +146,23 @@ The Docker image serves the built React frontend and Express API together on Ren
 
 ## Documentation
 
-| Resource | Purpose |
-| --- | --- |
-| [Architecture](docs/ARCHITECTURE.md) | System boundaries and data flow |
-| [API reference](docs/API_REFERENCE.md) | API contracts |
-| [Environmental methodology](docs/ENVIRONMENTAL_METHOD.md) | Assumptions and calculation limits |
-| [Deployment](docs/DEPLOYMENT.md) | Hosting and release checks |
-| [Configuration](docs/CONFIGURATION.md) | Runtime and optional AI |
-| [Testing](TESTING.md) | Test strategy and historical baseline |
-| [Accessibility](ACCESSIBILITY.md) | Accessible interactions |
-| [Security](SECURITY.md) | Security model and reports |
-| [Privacy](PRIVACY.md) | Consent and data handling |
-| [Code quality](CODE_QUALITY.md) | Engineering standards |
-| [Efficiency](EFFICIENCY.md) | Caching and performance |
-| [Problem alignment](PROBLEM_ALIGNMENT.md) | Product scope |
-| [Roadmap](ROADMAP.md) | Planned improvements |
-| [Changelog](CHANGELOG.md) | Release changes |
-| [Provenance](PROVENANCE.md) | Historical source licensing evidence |
+| Resource                                                  | Purpose                               |
+| --------------------------------------------------------- | ------------------------------------- |
+| [Architecture](docs/ARCHITECTURE.md)                      | System boundaries and data flow       |
+| [API reference](docs/API_REFERENCE.md)                    | API contracts                         |
+| [Environmental methodology](docs/ENVIRONMENTAL_METHOD.md) | Assumptions and calculation limits    |
+| [Deployment](docs/DEPLOYMENT.md)                          | Hosting and release checks            |
+| [Configuration](docs/CONFIGURATION.md)                    | Runtime and optional AI               |
+| [Testing](TESTING.md)                                     | Test strategy and historical baseline |
+| [Accessibility](ACCESSIBILITY.md)                         | Accessible interactions               |
+| [Security](SECURITY.md)                                   | Security model and reports            |
+| [Privacy](PRIVACY.md)                                     | Consent and data handling             |
+| [Code quality](CODE_QUALITY.md)                           | Engineering standards                 |
+| [Efficiency](EFFICIENCY.md)                               | Caching and performance               |
+| [Problem alignment](PROBLEM_ALIGNMENT.md)                 | Product scope                         |
+| [Roadmap](ROADMAP.md)                                     | Planned improvements                  |
+| [Changelog](CHANGELOG.md)                                 | Release changes                       |
+| [Provenance](PROVENANCE.md)                               | Historical source licensing evidence  |
 
 ## Limitations
 
