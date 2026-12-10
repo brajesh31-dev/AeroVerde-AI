@@ -76,7 +76,9 @@ describe('SYSTEM_INSTRUCTION', () => {
   it('keeps internal field names out of the text and asks for time, tailoring and a doctor note', () => {
     expect(SYSTEM_INSTRUCTION).toMatch(/never write the field name restHoursEquivalent/);
     expect(SYSTEM_INSTRUCTION).toMatch(/Say "tomorrow" whenever a time is tomorrow/);
-    expect(SYSTEM_INSTRUCTION).toMatch(/startsNow is true, say that this is a relatively lower-pollution window/);
+    expect(SYSTEM_INSTRUCTION).toMatch(
+      /startsNow is true, say that this is a relatively lower-pollution window/,
+    );
     expect(SYSTEM_INSTRUCTION).toMatch(/order they come up from localTime/);
     expect(SYSTEM_INSTRUCTION).toMatch(/Tailor the advice to the HOUSEHOLD/);
     expect(SYSTEM_INSTRUCTION).toMatch(/Open the summary with the current air-quality category/);
