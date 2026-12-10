@@ -1,4 +1,4 @@
-name: Format and verify AeroVerde source
+name: Remediate dependencies and verify AeroVerde
 on:
   push:
     branches: [main]
@@ -21,6 +21,9 @@ jobs:
           node-version-file: .nvmrc
           cache: npm
       - run: npm ci
+      - name: Apply non-breaking audited dependency updates
+        run: npm audit fix --ignore-scripts --no-fund
+      - run: npm ci
       - run: npm run format
       - run: npm run format:check
       - name: Commit formatting and run verification
@@ -29,7 +32,7 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A
           if ! git diff --cached --quiet; then
-            git commit -m "style: format AeroVerde source and documentation"
+            git commit -m "fix: remediate audited dependencies and normalize formatting"
             git push origin HEAD:main
           fi
       - run: npm run typecheck
