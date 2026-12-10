@@ -54,11 +54,15 @@ describe('ProfileForm', () => {
     const consent = screen.getByRole('checkbox', { name: /allow Google Gemini/ });
     expect(consent).not.toBeChecked();
     await submit(user);
-    await waitFor(() => expect(onSubmit).toHaveBeenCalledOnce());
+    await waitFor(() => {
+      expect(onSubmit).toHaveBeenCalledOnce();
+    });
     expect(onSubmit.mock.calls[0]?.[0]).not.toHaveProperty('geminiConsent');
     await user.click(consent);
     await submit(user);
-    await waitFor(() => expect(onSubmit).toHaveBeenCalledTimes(2));
+    await waitFor(() => {
+      expect(onSubmit).toHaveBeenCalledTimes(2);
+    });
     expect(onSubmit.mock.calls[1]?.[0].geminiConsent).toBe(true);
   });
 

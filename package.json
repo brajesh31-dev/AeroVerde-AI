@@ -1,6 +1,6 @@
 {
   "name": "aeroverde-ai",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "private": true,
   "description": "AeroVerde AI: a GenAI assistant that helps families navigate severe winter smog.",
   "license": "MIT",
