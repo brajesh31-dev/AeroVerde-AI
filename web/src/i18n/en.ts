@@ -56,7 +56,8 @@ export const EN = {
     naqi: 'NAQI',
     dominant: (pollutant: string): string => `Main pollutant: ${pollutant}`,
     pollutants: { pm25: 'PM2.5', pm10: 'PM10' },
-    indicative: 'Indicative estimate from hourly modeled PM data, not an official monitoring-station NAQI.',
+    indicative:
+      'Indicative estimate from hourly modeled PM data, not an official monitoring-station NAQI.',
     asOf: (time: string): string => `Reading for ${time}`,
     stale: (minutes: number): string =>
       `Live air data is unavailable right now. Showing the last reading; it may be up to ${String(minutes)} min old.`,

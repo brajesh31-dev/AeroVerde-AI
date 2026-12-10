@@ -60,16 +60,16 @@ Measured on `main` on 2026-11-19 with `npm run check` (Vitest 5.1, v8 coverage).
 
 [.github/workflows/ci.yml](.github/workflows/ci.yml) runs on every push to `main`:
 
-| Step                   | Command                                     | Run it locally                                             |
-| ---------------------- | ------------------------------------------- | ---------------------------------------------------------- |
-| Install                | `npm ci`                                    | same                                                       |
-| Typecheck              | `npm run typecheck`                         | same                                                       |
-| Lint (0 warnings)      | `npm run lint`                              | same                                                       |
-| Format                 | `npm run format:check`                      | same                                                       |
-| Duplication            | `npm run duplication`                       | same                                                       |
-| Test with coverage     | `npm run test:coverage`                     | same                                                       |
-| Audit all dependencies | `npm audit --audit-level=high`              | same                                                       |
-| Build                  | `npm run build`                             | same                                                       |
+| Step                   | Command                                     | Run it locally                                                           |
+| ---------------------- | ------------------------------------------- | ------------------------------------------------------------------------ |
+| Install                | `npm ci`                                    | same                                                                     |
+| Typecheck              | `npm run typecheck`                         | same                                                                     |
+| Lint (0 warnings)      | `npm run lint`                              | same                                                                     |
+| Format                 | `npm run format:check`                      | same                                                                     |
+| Duplication            | `npm run duplication`                       | same                                                                     |
+| Test with coverage     | `npm run test:coverage`                     | same                                                                     |
+| Audit all dependencies | `npm audit --audit-level=high`              | same                                                                     |
+| Build                  | `npm run build`                             | same                                                                     |
 | Docker + health probe  | build the image, run it, poll `/api/health` | `docker build -t aeroverde-ai . && docker run -p 8080:8080 aeroverde-ai` |
 
 [.github/workflows/codeql.yml](.github/workflows/codeql.yml) runs CodeQL (`security-extended`) on every push to `main` and weekly.

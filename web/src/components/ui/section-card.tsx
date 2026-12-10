@@ -21,7 +21,10 @@ export function SectionCard({ id, title, children }: SectionCardProps): JSX.Elem
       aria-labelledby={headingId}
       className="rounded-xl border border-line bg-surface p-5 shadow-sm sm:p-6"
     >
-      <h2 id={headingId} className="mb-4 border-b border-line pb-3 text-lg font-semibold tracking-tight">
+      <h2
+        id={headingId}
+        className="mb-4 border-b border-line pb-3 text-lg font-semibold tracking-tight"
+      >
         {title}
       </h2>
       {children}

@@ -1,4 +1,9 @@
-import { MS_PER_HOUR, MS_PER_MINUTE, type Coordinates, type HourlyAirSample } from '@aeroverde/shared';
+import {
+  MS_PER_HOUR,
+  MS_PER_MINUTE,
+  type Coordinates,
+  type HourlyAirSample,
+} from '@aeroverde/shared';
 
 import { roundCoordinates } from '../domain/rounding.js';
 import { describeFailure } from '../lib/failure-detail.js';

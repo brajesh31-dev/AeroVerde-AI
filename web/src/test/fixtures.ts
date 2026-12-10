@@ -1,6 +1,12 @@
 import { vi, type Mock } from 'vitest';
 
-import type { AirResponse, GeoPlace, HourlyNaqi, PlanResponse, UserProfile } from '@aeroverde/shared';
+import type {
+  AirResponse,
+  GeoPlace,
+  HourlyNaqi,
+  PlanResponse,
+  UserProfile,
+} from '@aeroverde/shared';
 
 import type { ApiClient } from '../api/api-client.js';
 

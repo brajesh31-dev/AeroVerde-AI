@@ -48,7 +48,10 @@ describe('security headers', () => {
 
   beforeAll(async () => {
     webDistDir = await mkdtemp(path.join(tmpdir(), 'aeroverde-ai-headers-'));
-    await writeFile(path.join(webDistDir, 'index.html'), '<!doctype html><title>AeroVerde AI</title>');
+    await writeFile(
+      path.join(webDistDir, 'index.html'),
+      '<!doctype html><title>AeroVerde AI</title>',
+    );
   });
 
   afterAll(async () => {

@@ -31,26 +31,26 @@ server/src/
 
 From [eslint.config.js](eslint.config.js). Every rule is set to `error` and lint runs with `--max-warnings 0`.
 
-| Rule                                                          | Setting                                                                        |
-| ------------------------------------------------------------- | ------------------------------------------------------------------------------ |
-| `max-lines`                                                   | 200 per file (blank lines and comments skipped)                                |
-| `max-lines-per-function`                                      | 40 (blank lines and comments skipped; off inside test files only)              |
-| `complexity`                                                  | 8                                                                              |
-| `max-params`                                                  | 3                                                                              |
-| `max-depth`                                                   | 3                                                                              |
-| typescript-eslint                                             | `strictTypeChecked` + `stylisticTypeChecked`, type-aware                       |
-| `@typescript-eslint/no-explicit-any`                          | error                                                                          |
-| `@typescript-eslint/explicit-module-boundary-types`           | error                                                                          |
-| `@typescript-eslint/consistent-type-imports`                  | error                                                                          |
-| `jsdoc/require-jsdoc` (publicOnly)                            | functions, classes, methods, interfaces, type aliases, enums, exported consts  |
-| `jsdoc/require-throws`                                        | error                                                                          |
-| `check-file/filename-naming-convention`                       | KEBAB_CASE for every `.ts`/`.tsx` file; folders under `src/` also kebab-case   |
+| Rule                                                          | Setting                                                                            |
+| ------------------------------------------------------------- | ---------------------------------------------------------------------------------- |
+| `max-lines`                                                   | 200 per file (blank lines and comments skipped)                                    |
+| `max-lines-per-function`                                      | 40 (blank lines and comments skipped; off inside test files only)                  |
+| `complexity`                                                  | 8                                                                                  |
+| `max-params`                                                  | 3                                                                                  |
+| `max-depth`                                                   | 3                                                                                  |
+| typescript-eslint                                             | `strictTypeChecked` + `stylisticTypeChecked`, type-aware                           |
+| `@typescript-eslint/no-explicit-any`                          | error                                                                              |
+| `@typescript-eslint/explicit-module-boundary-types`           | error                                                                              |
+| `@typescript-eslint/consistent-type-imports`                  | error                                                                              |
+| `jsdoc/require-jsdoc` (publicOnly)                            | functions, classes, methods, interfaces, type aliases, enums, exported consts      |
+| `jsdoc/require-throws`                                        | error                                                                              |
+| `check-file/filename-naming-convention`                       | KEBAB_CASE for every `.ts`/`.tsx` file; folders under `src/` also kebab-case       |
 | `import/order`, `import/no-duplicates`                        | builtin → external → `@aeroverde/**` → parent → sibling, alphabetised, blank lines |
-| `no-warning-comments`                                         | `todo`, `fixme`, `xxx`, `hack` are errors                                      |
-| `eslint-comments/require-description`, `no-unlimited-disable` | every disable needs a written reason; no blanket disables                      |
-| `reportUnusedDisableDirectives`                               | error                                                                          |
-| `no-console`, `eqeqeq`                                        | error                                                                          |
-| `react-hooks` (web), `jsx-a11y` recommended (web `.tsx`)      | error                                                                          |
+| `no-warning-comments`                                         | `todo`, `fixme`, `xxx`, `hack` are errors                                          |
+| `eslint-comments/require-description`, `no-unlimited-disable` | every disable needs a written reason; no blanket disables                          |
+| `reportUnusedDisableDirectives`                               | error                                                                              |
+| `no-console`, `eqeqeq`                                        | error                                                                              |
+| `react-hooks` (web), `jsx-a11y` recommended (web `.tsx`)      | error                                                                              |
 
 TypeScript runs with `strict`, `noUncheckedIndexedAccess` and `exactOptionalPropertyTypes` ([tsconfig.base.json](tsconfig.base.json)).
 

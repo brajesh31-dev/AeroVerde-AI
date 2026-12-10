@@ -21,11 +21,11 @@ AeroVerde AI combines modeled air-quality forecasts, indicative NAQI estimates, 
 
 ## Architecture
 
-| Workspace | Responsibility |
-| --- | --- |
-| `web/` | React interface, bilingual copy, user inputs and results |
+| Workspace | Responsibility                                                       |
+| --------- | -------------------------------------------------------------------- |
+| `web/`    | React interface, bilingual copy, user inputs and results             |
 | `server/` | Express API, data providers, planning and environmental calculations |
-| `shared/` | Zod contracts, common types and constants |
+| `shared/` | Zod contracts, common types and constants                            |
 
 See [Architecture](docs/ARCHITECTURE.md) for the inherited implementation details.
 
