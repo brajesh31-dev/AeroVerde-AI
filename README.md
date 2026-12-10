@@ -138,7 +138,7 @@ npm run build
 docker build -t aeroverde-ai .
 ```
 
-[Previous verified security remediation](https://github.com/brajesh31-dev/AeroVerde-AI/actions/runs/48553393443) passed 560 tests, zero reported npm vulnerabilities, production build and Docker health. The final release gate also requires current commit CI, CodeQL, bilingual Chromium, Pages and public API checks. See [Actions](https://github.com/brajesh31-dev/AeroVerde-AI/actions) for exact current results.
+[Initial verified security remediation](https://github.com/brajesh31-dev/AeroVerde-AI/actions/runs/48553393443) passed 560 tests, zero reported npm vulnerabilities, production build and Docker health. The v1.0.0 implementation subsequently passed 563 tests across 52 files, a zero-finding npm audit, CI, CodeQL, Docker and bilingual Chromium. The v1.0.1 documentation patch requires those checks, Pages and public API verification again on its exact commit. See [Actions](https://github.com/brajesh31-dev/AeroVerde-AI/actions) for exact current results.
 
 ## Deployment
 

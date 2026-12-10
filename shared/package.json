@@ -1,6 +1,6 @@
 {
   "name": "@aeroverde/shared",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "private": true,
   "description": "Zod schemas, inferred types and constants shared by server and web.",
   "type": "module",

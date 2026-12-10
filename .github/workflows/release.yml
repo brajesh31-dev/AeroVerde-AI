@@ -37,12 +37,16 @@ jobs:
       contents: write
     steps:
       - uses: actions/checkout@v5
-      - name: Publish verified v1.0.0
+      - name: Publish verified v1.0.1
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          if gh release view v1.0.0 >/dev/null 2>&1; then
-            echo "Release already exists; not overwriting."
+          current=$(gh api "repos/${{ github.repository }}/branches/main" --jq '.commit.sha')
+          test "$current" = "${{ github.sha }}"
+          if gh release view v1.0.1 >/dev/null 2>&1; then
+            echo "Release already exists; verifying its tag rather than overwriting."
           else
-            gh release create v1.0.0 --target "${{ github.sha }}" --title "AeroVerde AI v1.0.0" --notes-file docs/releases/v1.0.0.md
+            gh release create v1.0.1 --target "${{ github.sha }}" --title "AeroVerde AI v1.0.1" --notes-file docs/releases/v1.0.1.md
           fi
+          tag_sha=$(gh api "repos/${{ github.repository }}/git/ref/tags/v1.0.1" --jq '.object.sha')
+          test "$tag_sha" = "${{ github.sha }}"

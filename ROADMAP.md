@@ -1,6 +1,6 @@
 # Roadmap
 
-## Version 1.0.0 release candidate
+## Version 1.0.1 release candidate
 
 - Imported source, AeroVerde identity and responsive bilingual dashboard: implemented.
 - Dependency remediation and consent-gated Gemini with deterministic fallback: implemented.
