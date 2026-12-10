@@ -134,7 +134,9 @@ describe('PlanService', () => {
     const ai = { generate: vi.fn<PlanGenerator['generate']>(() => Promise.resolve(aiContent([]))) };
     const { service } = setup({ ai });
     expect((await service.createPlan(PROFILE)).source).toBe('fallback');
-    expect((await service.createPlan({ ...PROFILE, geminiConsent: false })).source).toBe('fallback');
+    expect((await service.createPlan({ ...PROFILE, geminiConsent: false })).source).toBe(
+      'fallback',
+    );
     expect(ai.generate).not.toHaveBeenCalled();
     expect((await service.createPlan({ ...PROFILE, geminiConsent: true })).source).toBe('ai');
     expect((await service.createPlan(PROFILE)).source).toBe('fallback');
