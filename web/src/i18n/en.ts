@@ -81,7 +81,7 @@ export const EN = {
   },
   profile: {
     heading: 'About your household',
-    intro: 'We use this only to tailor today’s plan. Nothing is stored.',
+    intro: 'Your details are used to tailor today’s plan. Results may be cached temporarily; do not enter identifying or medical information.',
     household: 'Household',
     adults: 'Adults',
     children: 'Children',
@@ -125,7 +125,7 @@ export const EN = {
       coal: 'Coal',
     },
     notes: 'Anything else? (optional)',
-    notesHint: 'For example: “Grandmother walks every morning.” Max 500 characters.',
+    notesHint: 'Optional routine preferences only. Do not enter names, addresses or medical details. Max 500 characters.',
     submit: 'Make my plan',
     submitting: 'Making your plan…',
     needLocation: 'Choose a location above first.',

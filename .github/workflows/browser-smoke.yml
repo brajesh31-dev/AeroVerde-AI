@@ -1,0 +1,48 @@
+name: Browser smoke tests
+on:
+  push:
+    branches: [main]
+    paths: ['web/**', 'server/**', 'shared/**', 'package-lock.json', 'scripts/browser-smoke.py', '.github/workflows/browser-smoke.yml']
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: browser-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  chromium:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: npm ci
+      - run: npm run build
+      - run: pip install playwright
+      - run: python -m playwright install --with-deps chromium
+      - name: Run actual application and capture browser views
+        env:
+          NODE_ENV: production
+          PORT: '8080'
+          GEMINI_API_KEY: ''
+        run: |
+          node server/dist/index.mjs > /tmp/aeroverde-server.log 2>&1 &
+          server_pid=$!
+          trap 'kill "$server_pid" 2>/dev/null || true; cat /tmp/aeroverde-server.log' EXIT
+          for attempt in $(seq 1 30); do
+            if curl -fsS http://127.0.0.1:8080/api/health; then break; fi
+            sleep 1
+          done
+          python scripts/browser-smoke.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: aeroverde-browser-captures
+          path: browser-captures/
+          if-no-files-found: error

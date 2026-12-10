@@ -50,7 +50,7 @@ npm run test:coverage
 npm run build
 ```
 
-The complete 206-file supplied source snapshot has been imported and rebranded. Its 52 test files are present. Historical audit figures are not new AeroVerde AI test results. Follow [GitHub Actions](https://github.com/brajesh31-dev/AeroVerde-AI/actions) for current verification. The application has not yet been publicly deployed under its new identity.
+The complete 206-file supplied source snapshot has been imported and rebranded. Its 52 test files are present. The rebranded dashboard passed 560 tests across 52 files (69 shared, 411 server, 80 web), TypeScript, lint, formatting and duplication checks in [the verification run](https://github.com/brajesh31-dev/AeroVerde-AI/actions/runs/48553070231). The dependency audit found issues that were subsequently addressed in the lockfile; final revalidation is required. Historical audit figures are not new AeroVerde AI test results. Follow [GitHub Actions](https://github.com/brajesh31-dev/AeroVerde-AI/actions) for current verification. The application has not yet been publicly deployed under its new identity.
 
 ## Engineering documentation
 
