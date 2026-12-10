@@ -23,10 +23,10 @@ Dependencies point inwards: routes → services → domain; providers and genera
 1. **Middleware.** helmet sets the headers, the per-IP limiter admits the request (10/min), the JSON parser enforces the 10 kB cap, pino-http tags it with a request id.
 2. **Validation.** The route parses the body with the shared `PlanRequest` zod schema (strict objects, ranges, length caps). Failure → `400 { error: { code, message } }`.
 3. **Location.** A city name is resolved by the bundled city list first, then by the cached Open-Meteo geocoder.
-4. **Plan cache.** The key is a SHA-256 of the normalized profile, the location rounded to 2 dp and the location's local hour. A hit returns immediately.
+4. **Plan cache.** After obtaining the forecast, the key is a SHA-256 of the normalized profile, explicit Gemini consent, the location rounded to 2 dp and the location's local hour. A hit reuses the plan only within that consent partition.
 5. **Facts.** `AirService` fetches the hourly forecast (15 min cache). The domain computes the current NAQI, the best and worst windows and every candidate impact (µg PM2.5 avoided, kg CO₂ saved).
-6. **Words.** `GeminiPlanGenerator` receives those facts and writes the routine, tips and explanations as schema-constrained JSON, with a per-call timeout and an overall budget. The output is validated with zod; unknown impact ids are rejected.
-7. **Fallback.** On any Gemini failure the `RuleBasedPlanGenerator` writes the plan from the same facts. The response carries `source: "ai" | "fallback"`.
+6. **Words.** Only when Gemini is configured and the request explicitly consents does `GeminiPlanGenerator` receive structured facts and household details. Free-text notes, location labels and consent flags are excluded. The generator produces schema-constrained JSON under a per-call timeout and an overall budget; unknown impact ids are rejected.
+7. **Fallback.** Without credentials or explicit consent, or on Gemini failure, the `RuleBasedPlanGenerator` writes the plan from the same facts. The response carries `source: "ai" | "fallback"`.
 8. **Response.** The plan is cached and returned; the browser validates it with the same shared schema before rendering.
 
 ## Engineering decisions

@@ -2,7 +2,7 @@
 
 > Inherited baseline documentation: measurements and audit results from the original project are historical and have not been reproduced for AeroVerde AI.
 
-Measured on `main` on 2026-11-19 with `npm run check` (Vitest 5.1, v8 coverage). **560 tests in 52 files, 0 failures.** No test touches the network: Open-Meteo is replaced by an injected fake `fetch` ([server/src/test/fake-fetch.ts](server/src/test/fake-fetch.ts)), Gemini by an injected `generateContent`, and the clock by a fake `Clock`.
+Measured on `main` on 2026-11-19 with `npm run check` (Vitest 5.1, v8 coverage). **560 tests in 52 files, 0 failures.** The historical unit tests do not touch the network: Open-Meteo is replaced by an injected fake `fetch` ([server/src/test/fake-fetch.ts](server/src/test/fake-fetch.ts)), Gemini by an injected `generateContent`, and the clock by a fake `Clock`.
 
 ## Test pyramid
 
@@ -75,3 +75,7 @@ Measured on `main` on 2026-11-19 with `npm run check` (Vitest 5.1, v8 coverage).
 [.github/workflows/codeql.yml](.github/workflows/codeql.yml) runs CodeQL (`security-extended`) on every push to `main` and weekly.
 
 `npm run check` runs every step up to and including the tests in one command. `npm test` runs the tests alone.
+
+## Current release verification
+
+The 560-test security-remediation run was independently reproduced on December 10, 2026. The release candidate adds regression tests for missing, false and true Gemini consent, consent-partitioned cache entries, API enforcement and the unchecked-by-default form. The browser workflow captures desktop and mobile English and Hindi views; the public verification script requires an exact Render commit, fresh Open-Meteo data, fallback responses in both languages and the matching Pages capture manifest. Current test totals and final gate results are published in [GitHub Actions](https://github.com/brajesh31-dev/AeroVerde-AI/actions).
