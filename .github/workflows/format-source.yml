@@ -1,4 +1,4 @@
-name: Format and verify privacy changes
+name: Format and verify source changes
 on:
   push:
     branches: [main]

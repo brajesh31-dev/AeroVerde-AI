@@ -2,7 +2,13 @@ name: Browser smoke tests
 on:
   push:
     branches: [main]
-    paths: ['web/**', 'server/**', 'shared/**', 'package-lock.json', 'scripts/browser-smoke.py', '.github/workflows/browser-smoke.yml']
+    paths:
+      - 'web/**'
+      - 'server/**'
+      - 'shared/**'
+      - 'package-lock.json'
+      - 'scripts/browser-smoke.py'
+      - '.github/workflows/browser-smoke.yml'
   pull_request:
   workflow_dispatch:
 permissions:
