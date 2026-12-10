@@ -44,7 +44,7 @@ describe('ForecastStrip', () => {
     };
     renderWithProviders(<ForecastStrip data={data} />);
     expect(
-      screen.getByText('Now is a good time to be outside, average NAQI 167 (Moderate)'),
+      screen.getByText('This is a relatively lower-pollution window; check current advisories, average NAQI 167 (Moderate)'),
     ).toBeInTheDocument();
     expect(screen.queryByText(/14:00–16:00/)).not.toBeInTheDocument();
   });
