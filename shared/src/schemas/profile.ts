@@ -82,6 +82,7 @@ export const userProfileSchema = z.strictObject({
   hasPurifier: z.boolean({ error: 'hasPurifier must be true or false' }),
   cookingFuel: oneOf('cookingFuel', COOKING_FUELS),
   language: languageSchema,
+  geminiConsent: z.boolean().optional(),
   notes: boundedText('notes', INPUT_LIMITS.notesMax).optional(),
 });
 

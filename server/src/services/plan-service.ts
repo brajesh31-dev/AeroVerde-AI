@@ -60,7 +60,11 @@ const coordinatesLabel = ({ latitude, longitude }: Coordinates): string =>
  * @returns A hex SHA-256 digest.
  */
 export function planCacheKey(profile: UserProfile, place: Coordinates, localTime: string): string {
-  const normalized = { ...profile, location: roundCoordinates(place) };
+  const normalized = {
+    ...profile,
+    geminiConsent: profile.geminiConsent === true,
+    location: roundCoordinates(place),
+  };
   return createHash('sha256')
     .update(JSON.stringify({ profile: normalized, hour: startOfHour(localTime) }))
     .digest('hex');
@@ -118,7 +122,7 @@ export class PlanService {
       impacts,
       profile: toPromptProfile(profile),
     };
-    const { content, source } = await this.generate(context);
+    const { content, source } = await this.generate(context, profile.geminiConsent === true);
     const { impactExplanations, ...words } = content;
     const titles = PLAN_COPY[profile.language].impacts;
     return {
@@ -141,11 +145,12 @@ export class PlanService {
 
   private async generate(
     context: PlanContext,
+    consent: boolean,
   ): Promise<{ content: PlanContent; source: PlanSource }> {
     const { aiGenerator, fallbackGenerator, logger } = this.deps;
     if (aiGenerator === null) {
       logger.warn({ reason: 'ai_not_configured' }, 'Serving the offline plan');
-    } else {
+    } else if (consent) {
       try {
         return { content: await aiGenerator.generate(context), source: 'ai' };
       } catch (error) {

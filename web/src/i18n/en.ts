@@ -128,6 +128,8 @@ export const EN = {
     notes: 'Anything else? (optional)',
     notesHint:
       'Optional routine preferences only. Do not enter names, addresses or medical details. Max 500 characters.',
+    geminiConsent:
+      'Optional: allow Google Gemini to process structured household details for this plan. No location label or free-text notes are sent. Leave unchecked for rule-based guidance.',
     submit: 'Make my plan',
     submitting: 'Making your plan…',
     needLocation: 'Choose a location above first.',

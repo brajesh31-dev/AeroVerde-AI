@@ -25,7 +25,7 @@ export type ImpactId = (typeof IMPACT_IDS)[number];
 export type KnownImpactFacts = ImpactFacts & { readonly id: ImpactId };
 
 /** The profile as shown to a generator: no exact location, free text cleaned. */
-export type PromptProfile = Omit<UserProfile, 'location'>;
+export type PromptProfile = Omit<UserProfile, 'location' | 'geminiConsent'>;
 
 /** Everything a generator may use. Every number in here was computed deterministically. */
 export interface PlanContext {

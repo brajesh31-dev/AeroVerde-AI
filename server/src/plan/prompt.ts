@@ -39,7 +39,7 @@ const CONTROL_CHARACTERS = /\p{Cc}+/gu;
  * @returns The prompt-safe profile.
  */
 export function toPromptProfile(profile: UserProfile): PromptProfile {
-  const { location: _location, notes, ...rest } = profile;
+  const { location: _location, geminiConsent: _consent, notes, ...rest } = profile;
   const cleaned = notes?.replace(CONTROL_CHARACTERS, ' ').trim();
   return cleaned === undefined || cleaned === '' ? rest : { ...rest, notes: cleaned };
 }

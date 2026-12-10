@@ -120,18 +120,32 @@ describe('POST /api/plan', () => {
       impactExplanations: {},
     };
     const ai = { generate: vi.fn<PlanGenerator['generate']>(() => Promise.resolve(content)) };
-    const res = await request(createTestApp({ ai })).post('/api/plan').send({ profile: PROFILE });
+    const res = await request(createTestApp({ ai }))
+      .post('/api/plan')
+      .send({ profile: { ...PROFILE, geminiConsent: true } });
     expect(planResponseSchema.parse(res.body)).toMatchObject({
       source: 'ai',
       summary: 'AI summary.',
     });
   });
 
+  it('does not invoke configured Gemini without explicit consent', async () => {
+    const ai = {
+      generate: vi.fn<PlanGenerator['generate']>(() => Promise.reject(new Error('not allowed'))),
+    };
+    const res = await request(createTestApp({ ai })).post('/api/plan').send({ profile: PROFILE });
+    expect(res.status).toBe(200);
+    expect(planResponseSchema.parse(res.body).source).toBe('fallback');
+    expect(ai.generate).not.toHaveBeenCalled();
+  });
+
   it('falls back when Gemini fails', async () => {
     const ai = {
       generate: vi.fn<PlanGenerator['generate']>(() => Promise.reject(new Error('boom'))),
     };
-    const res = await request(createTestApp({ ai })).post('/api/plan').send({ profile: PROFILE });
+    const res = await request(createTestApp({ ai }))
+      .post('/api/plan')
+      .send({ profile: { ...PROFILE, geminiConsent: true } });
     expect(res.status).toBe(200);
     expect(planResponseSchema.parse(res.body).source).toBe('fallback');
   });

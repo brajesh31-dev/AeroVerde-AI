@@ -30,13 +30,14 @@ export function ProfileForm({ place, submitting, onSubmit }: ProfileFormProps): 
 
   const handleSubmit = async (event: FormEvent<HTMLFormElement>): Promise<void> => {
     event.preventDefault();
+    const consent = new FormData(event.currentTarget).get('geminiConsent') === 'yes';
     setNeedsLocation(place === null);
     const profile = place === null ? null : await form.validate(place, language);
     if (profile === null) {
       requestAnimationFrame(() => summaryRef.current?.focus());
       return;
     }
-    onSubmit(profile);
+    onSubmit(consent ? { ...profile, geminiConsent: true } : profile);
   };
 
   return (
@@ -48,6 +49,7 @@ export function ProfileForm({ place, submitting, onSubmit }: ProfileFormProps): 
         <CommuteFieldset form={form} />
         <ScheduleFieldset form={form} />
         <HomeFieldset form={form} />
+        <GeminiConsent />
         <button
           type="submit"
           disabled={submitting}
@@ -57,6 +59,16 @@ export function ProfileForm({ place, submitting, onSubmit }: ProfileFormProps): 
         </button>
       </form>
     </SectionCard>
+  );
+}
+
+function GeminiConsent(): JSX.Element {
+  const { t } = useI18n();
+  return (
+    <label className="flex items-start gap-3 rounded-lg border border-line bg-canvas p-3 text-sm">
+      <input type="checkbox" name="geminiConsent" value="yes" className="mt-1 size-5 shrink-0" />
+      <span>{t.profile.geminiConsent}</span>
+    </label>
   );
 }
 

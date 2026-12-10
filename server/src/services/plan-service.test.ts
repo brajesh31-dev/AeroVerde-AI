@@ -74,7 +74,7 @@ describe('PlanService', () => {
       ),
     };
     const { service } = setup({ ai });
-    const plan = await service.createPlan(PROFILE);
+    const plan = await service.createPlan({ ...PROFILE, geminiConsent: true });
     expect(plan.source).toBe('ai');
     expect(plan.summary).toBe('AI summary.');
     const metro = plan.impacts.find((impact) => impact.id === 'commute-metro');
@@ -90,7 +90,7 @@ describe('PlanService', () => {
 
   it('fills any explanation the AI left out from the deterministic copy', async () => {
     const ai = { generate: vi.fn<PlanGenerator['generate']>(() => Promise.resolve(aiContent([]))) };
-    const plan = await setup({ ai }).service.createPlan(PROFILE);
+    const plan = await setup({ ai }).service.createPlan({ ...PROFILE, geminiConsent: true });
     expect(plan.impacts.every((impact) => impact.explanation.endsWith('Estimate.'))).toBe(true);
   });
 
@@ -101,7 +101,7 @@ describe('PlanService', () => {
       ),
     };
     const { service, logger } = setup({ ai });
-    const plan = await service.createPlan({ ...PROFILE, language: 'hi' });
+    const plan = await service.createPlan({ ...PROFILE, language: 'hi', geminiConsent: true });
     expect(plan.source).toBe('fallback');
     expect(plan.impacts[0]?.title).toBe('दफ़्तर के दिनों में मेट्रो लें');
     expect(logger.warn).toHaveBeenCalledOnce();
@@ -124,9 +124,20 @@ describe('PlanService', () => {
   it('serves a repeat request in the same hour from cache', async () => {
     const ai = { generate: vi.fn<PlanGenerator['generate']>(() => Promise.resolve(aiContent([]))) };
     const { service } = setup({ ai });
-    const first = await service.createPlan(PROFILE);
-    const second = await service.createPlan(PROFILE);
+    const first = await service.createPlan({ ...PROFILE, geminiConsent: true });
+    const second = await service.createPlan({ ...PROFILE, geminiConsent: true });
     expect(second).toBe(first);
+    expect(ai.generate).toHaveBeenCalledOnce();
+  });
+
+  it('requires explicit consent and isolates consented results from fallback cache entries', async () => {
+    const ai = { generate: vi.fn<PlanGenerator['generate']>(() => Promise.resolve(aiContent([]))) };
+    const { service } = setup({ ai });
+    expect((await service.createPlan(PROFILE)).source).toBe('fallback');
+    expect((await service.createPlan({ ...PROFILE, geminiConsent: false })).source).toBe('fallback');
+    expect(ai.generate).not.toHaveBeenCalled();
+    expect((await service.createPlan({ ...PROFILE, geminiConsent: true })).source).toBe('ai');
+    expect((await service.createPlan(PROFILE)).source).toBe('fallback');
     expect(ai.generate).toHaveBeenCalledOnce();
   });
 
