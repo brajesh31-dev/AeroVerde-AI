@@ -1,4 +1,4 @@
-name: Format and verify consent changes
+name: Format and verify release candidate
 on:
   push:
     branches: [main]

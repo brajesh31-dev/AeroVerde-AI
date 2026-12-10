@@ -2,20 +2,13 @@ name: Browser smoke tests
 on:
   push:
     branches: [main]
-    paths:
-      - 'web/**'
-      - 'server/**'
-      - 'shared/**'
-      - 'package-lock.json'
-      - 'scripts/browser-smoke.py'
-      - '.github/workflows/browser-smoke.yml'
   pull_request:
   workflow_dispatch:
 permissions:
   contents: read
 concurrency:
   group: browser-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: false
 jobs:
   chromium:
     runs-on: ubuntu-latest
@@ -52,3 +45,69 @@ jobs:
           name: aeroverde-browser-captures
           path: browser-captures/
           if-no-files-found: error
+  publish:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: chromium
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      actions: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/download-artifact@v4
+        with:
+          name: aeroverde-browser-captures
+          path: captures
+      - name: Prepare verified showcase
+        env:
+          SOURCE_COMMIT: ${{ github.sha }}
+          RUN_ID: ${{ github.run_id }}
+        run: |
+          mkdir -p public-showcase/screenshots
+          cp site/index.html site/style.css site/robots.txt site/sitemap.xml public-showcase/
+          cp assets/branding/logo.svg public-showcase/logo.svg
+          python - <<'PY'
+          import json, os, struct, shutil
+          from pathlib import Path
+          for label, width in [('desktop',1440),('mobile',390)]:
+              for lang in ('en','hi'):
+                  name=f'{label}-{lang}.png'
+                  path=Path('captures')/name
+                  raw=path.read_bytes()
+                  assert raw[:8]==b'\x89PNG\r\n\x1a\n'
+                  w,h=struct.unpack('>II',raw[16:24])
+                  assert w==width and h>=400 and len(raw)>10000
+                  shutil.copyfile(path,Path('public-showcase/screenshots')/name)
+          Path('public-showcase/capture.json').write_text(json.dumps({'commit':os.environ['SOURCE_COMMIT'],'run':os.environ['RUN_ID'],'mode':'actual built interface; no location selected'},indent=2))
+          PY
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: public-showcase
+      - name: Confirm Pages artifact exists
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for attempt in $(seq 1 15); do
+            count=$(gh api "repos/${{ github.repository }}/actions/runs/${{ github.run_id }}/artifacts" --jq '[.artifacts[] | select(.name == "github-pages" and .expired == false)] | length')
+            if [ "$count" -gt 0 ]; then exit 0; fi
+            sleep 5
+          done
+          exit 1
+      - uses: actions/deploy-pages@v4
+        id: deployment
+      - name: Verify published content
+        env:
+          PAGE_URL: ${{ steps.deployment.outputs.page_url }}
+          SOURCE_COMMIT: ${{ github.sha }}
+        run: |
+          curl -fsSL --retry 5 --retry-all-errors "${PAGE_URL%/}/" | grep -q "AeroVerde AI"
+          curl -fsSL --retry 5 --retry-all-errors "${PAGE_URL%/}/capture.json" | jq -e --arg sha "$SOURCE_COMMIT" '.commit == $sha'
+          for f in style.css logo.svg robots.txt sitemap.xml screenshots/desktop-en.png screenshots/desktop-hi.png screenshots/mobile-en.png screenshots/mobile-hi.png; do
+            curl -fsSL --retry 4 --retry-all-errors "${PAGE_URL%/}/$f" -o /dev/null
+          done

@@ -18,10 +18,16 @@ with sync_playwright() as p:
         page.get_by_role("heading", level=1).wait_for()
         assert "Brajesh Kumar" in page.locator("footer").inner_text()
         assert page.locator("html").evaluate("(el) => el.scrollWidth") <= width + 1
+        consent = page.get_by_role("checkbox", name="Optional: allow Google Gemini", exact=False)
+        assert not consent.is_checked()
+        consent.check()
+        assert consent.is_checked()
+        consent.uncheck()
         page.screenshot(path=str(OUT / f"{label}-en.png"), full_page=True)
         page.get_by_role("button", name="भाषा बदलें: हिन्दी").click()
         assert page.locator("html").get_attribute("lang") == "hi"
         assert page.locator("html").evaluate("(el) => el.scrollWidth") <= width + 1
+        assert not page.get_by_role("checkbox", name="वैकल्पिक: इस योजना के लिए Google Gemini", exact=False).is_checked()
         page.screenshot(path=str(OUT / f"{label}-hi.png"), full_page=True)
         assert not errors, errors
         context.close()
