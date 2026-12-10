@@ -1,9 +1,11 @@
 # AeroVerde AI
 
-> AeroVerde AI helps families in Indian cities plan low-exposure days during severe winter smog: live NAQI, the best and worst outdoor windows in the next 24 hours, and a personalised plan with estimated impact. English and Hindi.
+> AeroVerde AI helps families in Indian cities plan low-exposure days during severe winter smog: indicative modeled NAQI, the best and worst outdoor windows in the next 24 hours, and a personalised plan with estimated impact. English and Hindi.
 
-- The app is a single page at the site root; it needs no account and stores nothing.
+- The app is a single page at the site root; it needs no account and does not require a user account; the backend uses bounded caches.
 - Air-quality data comes from Open-Meteo. Impact figures are labelled estimates, not medical advice.
+
+Maintained by Brajesh Kumar (brajesh31-dev, brajesh31), https://brajesh31.com/.
 
 ## Links
 

@@ -7,6 +7,7 @@ export const HI: Messages = {
   appName: 'AeroVerde AI',
   tagline: 'स्मॉग के मौसम में आसानी से साँस लें',
   documentTitle: 'AeroVerde AI — सर्दियों के स्मॉग में आपका सहायक',
+  dashboard: { navigation: 'डैशबोर्ड के अनुभाग', projectLinks: 'प्रोजेक्ट के लिंक' },
   skipLink: 'मुख्य सामग्री पर जाएँ',
   language: { label: 'Switch language: English', short: 'English' },
   footer:
@@ -51,7 +52,7 @@ export const HI: Messages = {
     naqi: 'NAQI',
     dominant: (pollutant) => `मुख्य प्रदूषक: ${pollutant}`,
     pollutants: { pm25: 'PM2.5', pm10: 'PM10' },
-    indicative: 'घंटेवार सांकेतिक मान। आधिकारिक NAQI 24 घंटे का औसत होता है।',
+    indicative: 'घंटेवार मॉडल डेटा का सांकेतिक अनुमान, आधिकारिक निगरानी केंद्र का NAQI नहीं।',
     asOf: (time) => `${time} का मान`,
     stale: (minutes) =>
       `लाइव डेटा अभी उपलब्ध नहीं है। पिछला मान दिखा रहे हैं, जो ${String(minutes)} मिनट तक पुराना हो सकता है।`,
@@ -61,7 +62,7 @@ export const HI: Messages = {
     summary: 'घंटेवार NAQI। ऊँची पट्टी यानी ज़्यादा गंदी हवा।',
     best: 'अगले 24 घंटों में सबसे अच्छा समय',
     worst: 'अगले 24 घंटों में सबसे ख़राब समय',
-    nowBest: 'अभी बाहर निकलने का अच्छा समय है',
+    nowBest: 'यह अपेक्षाकृत कम प्रदूषण वाला समय है; वर्तमान सलाह देखें',
     nowWorst: 'अभी बाहर निकलना सबसे ख़राब है',
     windowsNote: 'सबसे अच्छा और सबसे ख़राब समय सिर्फ़ अगले 24 घंटों में से चुना जाता है।',
     boundary: 'अगले 24 घंटे यहाँ पूरे',

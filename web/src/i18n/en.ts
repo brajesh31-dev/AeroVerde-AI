@@ -10,6 +10,7 @@ export const EN = {
   appName: 'AeroVerde AI',
   tagline: 'Breathe easier through smog season',
   documentTitle: 'AeroVerde AI — Winter smog assistant',
+  dashboard: { navigation: 'Dashboard sections', projectLinks: 'Project links' },
   skipLink: 'Skip to main content',
   language: { label: 'भाषा बदलें: हिन्दी', short: 'हिन्दी' },
   footer:
@@ -55,7 +56,7 @@ export const EN = {
     naqi: 'NAQI',
     dominant: (pollutant: string): string => `Main pollutant: ${pollutant}`,
     pollutants: { pm25: 'PM2.5', pm10: 'PM10' },
-    indicative: 'Indicative hourly value. The official NAQI is a 24-hour average.',
+    indicative: 'Indicative estimate from hourly modeled PM data, not an official monitoring-station NAQI.',
     asOf: (time: string): string => `Reading for ${time}`,
     stale: (minutes: number): string =>
       `Live air data is unavailable right now. Showing the last reading; it may be up to ${String(minutes)} min old.`,
@@ -65,7 +66,7 @@ export const EN = {
     summary: 'Hourly NAQI. Taller bars mean dirtier air.',
     best: 'Best window in the next 24 hours',
     worst: 'Worst window in the next 24 hours',
-    nowBest: 'Now is a good time to be outside',
+    nowBest: 'This is a relatively lower-pollution window; check current advisories',
     nowWorst: 'Now is the worst time to be outside',
     windowsNote: 'Best and worst windows are picked from the next 24 hours only.',
     boundary: 'Next 24 hours end here',

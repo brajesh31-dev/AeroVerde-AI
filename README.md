@@ -65,4 +65,4 @@ The complete 206-file supplied source snapshot has been imported and rebranded. 
 
 ## License
 
-[MIT](LICENSE). Original copyright and adaptation notices are retained. See [source provenance](PROVENANCE.md) for the verified source snapshot.
+[MIT](LICENSE). Copyright (c) 2026 Brajesh Kumar. Historical source licensing evidence is retained in the provenance record. See [source provenance](PROVENANCE.md) for the verified source snapshot.
