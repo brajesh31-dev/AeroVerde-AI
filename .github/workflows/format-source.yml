@@ -1,4 +1,4 @@
-name: Normalize and verify AeroVerde formatting
+name: Format and verify AeroVerde source
 on:
   push:
     branches: [main]

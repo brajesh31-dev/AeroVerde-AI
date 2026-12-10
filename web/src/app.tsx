@@ -71,11 +71,11 @@ function DashboardIntro(): JSX.Element {
       </div>
       <nav aria-label={t.dashboard.navigation} className="flex flex-wrap gap-2">
         {[
-          ['location', t.location.heading],
-          ['air', t.air.heading],
-          ['profile', t.profile.heading],
-          ['plan', t.plan.heading],
-        ].map(([id, label]) => (
+          { id: 'location', label: t.location.heading },
+          { id: 'air', label: t.air.heading },
+          { id: 'profile', label: t.profile.heading },
+          { id: 'plan', label: t.plan.heading },
+        ].map(({ id, label }) => (
           <a
             key={id}
             className="rounded-lg border border-line bg-surface px-4 py-2 font-medium text-accent"
