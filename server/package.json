@@ -1,0 +1,45 @@
+{
+  "name": "@aeroverde/server",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Express API for AeroVerde AI; serves the built web app in production.",
+  "type": "module",
+  "scripts": {
+    "dev": "tsx watch src/index.ts",
+    "build": "tsdown",
+    "start": "node dist/index.mjs",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:coverage": "vitest run --coverage"
+  },
+  "dependencies": {
+    "@google/genai": "^3.4.0",
+    "compression": "^1.8.2",
+    "express": "^5.3.0",
+    "express-rate-limit": "^8.7.4",
+    "helmet": "^8.3.0",
+    "pino": "^10.4.0",
+    "pino-http": "^11.0.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@aeroverde/shared": "^0.1.0",
+    "@types/compression": "^1.8.1",
+    "@types/express": "^5.0.6",
+    "@types/supertest": "^7.2.1",
+    "supertest": "^7.3.2",
+    "tsdown": "^0.23.7",
+    "tsx": "^4.23.15"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/brajesh31-dev/AeroVerde-AI.git"
+  },
+  "homepage": "https://github.com/brajesh31-dev/AeroVerde-AI",
+  "maintainers": [
+    {
+      "name": "Brajesh Kumar",
+      "url": "https://brajesh31.com/"
+    }
+  ]
+}

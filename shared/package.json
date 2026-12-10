@@ -1,0 +1,30 @@
+{
+  "name": "@aeroverde/shared",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Zod schemas, inferred types and constants shared by server and web.",
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:coverage": "vitest run --coverage"
+  },
+  "dependencies": {
+    "zod": "^4.6.7"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/brajesh31-dev/AeroVerde-AI.git"
+  },
+  "homepage": "https://github.com/brajesh31-dev/AeroVerde-AI",
+  "maintainers": [
+    {
+      "name": "Brajesh Kumar",
+      "url": "https://brajesh31.com/"
+    }
+  ]
+}
