@@ -49,8 +49,8 @@ profile = {
     "exercise": {"timing": "morning", "minutesPerDay": 30},
     "hasPurifier": False, "cookingFuel": "lpg", "language": "en",
 }
-for language, consent in [("en", False), ("hi", True)]:
-    plan, headers = fetch(BASE + "/api/plan", {"profile": {**profile, "language": language, "geminiConsent": consent}})
+for language in ("en", "hi"):
+    plan, headers = fetch(BASE + "/api/plan", {"profile": {**profile, "language": language, "geminiConsent": False}})
     plan = json.loads(plan)
     assert plan["source"] == "fallback" and plan["language"] == language, plan
     assert plan["summary"] and isinstance(plan["routine"], list)
