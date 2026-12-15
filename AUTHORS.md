@@ -5,4 +5,4 @@
 - GitHub: https://github.com/brajesh31-dev
 - Portfolio: https://brajesh31.com/
 
-Historical source licensing evidence is documented in [PROVENANCE.md](PROVENANCE.md).
+For distribution and third-party obligations, see [license scope](LICENSE_SCOPE.md).
