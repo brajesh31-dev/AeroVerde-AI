@@ -1,6 +1,6 @@
 # AeroVerde AI maintainers
 
-[**Brajesh Kumar**](https://github.com/brajesh31-dev) maintains the frontend, server, documentation and deployment configuration. Historical authorship and notices are recorded separately in [AUTHORS.md](AUTHORS.md) and [PROVENANCE.md](PROVENANCE.md).
+[**Brajesh Kumar**](https://github.com/brajesh31-dev) maintains the frontend, server, documentation and deployment configuration. See [authors](AUTHORS.md) and [license scope](LICENSE_SCOPE.md) for attribution and distribution guidance.
 
 ## Responsibilities
 
