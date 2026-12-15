@@ -29,6 +29,27 @@ Dependencies point inwards: routes → services → domain; providers and genera
 7. **Fallback.** Without credentials or explicit consent, or on Gemini failure, the `RuleBasedPlanGenerator` writes the plan from the same facts. The response carries `source: "ai" | "fallback"`.
 8. **Response.** The plan is cached and returned; the browser validates it with the same shared schema before rendering.
 
+## Explanation and forecast failure paths
+
+```mermaid
+flowchart TD
+    R[Validated plan request] --> L[Resolve place]
+    L --> F{Forecast snapshot available?}
+    F -->|No eligible data| E[Return upstream error]
+    F -->|Fresh or marked stale| C{Plan cache hit?}
+    C -->|Yes| P[Return cached plan]
+    C -->|No| D[Calculate facts and impacts]
+    D --> A{Gemini configured and explicit consent?}
+    A -->|No| B[Rule-based text]
+    A -->|Yes| G[Request structured explanation]
+    G -->|Valid within budget| O[Use model explanation]
+    G -->|Error or invalid| B
+    O --> V[Apply deterministic values and return]
+    B --> V
+```
+
+Forecast availability and optional explanation availability are different dependencies. The application does not use the language model to replace a missing forecast. See [network boundaries](NETWORK_BOUNDARIES.md) and [verification](VERIFICATION.md) for checks that exercise these paths without a live model key.
+
 ## Engineering decisions
 
 ### 1. NAQI as pure functions
@@ -47,7 +68,7 @@ Dependencies point inwards: routes → services → domain; providers and genera
 
 - **Context:** The model can be slow, rate-limited or unconfigured.
 - **Decision:** A deterministic `RuleBasedPlanGenerator` implements the same `PlanGenerator` interface, in English and Hindi.
-- **Consequence:** A plan is always returned; the UI labels which source wrote it.
+- **Consequence:** When the plan has adequate forecast data, the UI labels which source wrote the explanation. The fallback does not replace missing forecast data.
 
 ### 4. Caching with stale-while-error
 
