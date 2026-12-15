@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 472" role="img" aria-labelledby="title description">
+  <title id="title">AeroVerde AI</title>
+  <desc id="description">An editorial cover for AeroVerde AI with a mint atmospheric illustration over a deep green field. The illustration is not a measured forecast.</desc>
+  <defs>
+    <linearGradient id="field" x2="1" y2="1">
+      <stop stop-color="#0b1519"/>
+      <stop offset="1" stop-color="#102a27"/>
+    </linearGradient>
+    <radialGradient id="sky">
+      <stop stop-color="#81dbb6" stop-opacity=".43"/>
+      <stop offset=".62" stop-color="#38856e" stop-opacity=".26"/>
+      <stop offset="1" stop-color="#0f2b28" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="arc" x2="1" y2="1">
+      <stop stop-color="#d3f2b3"/>
+      <stop offset="1" stop-color="#439d8c"/>
+    </linearGradient>
+    <pattern id="grid" width="26" height="26" patternUnits="userSpaceOnUse">
+      <path d="M26 0H0v26" fill="none" stroke="#b6ebd0" stroke-opacity=".09"/>
+    </pattern>
+    <clipPath id="plate">
+      <rect x="646" y="42" width="510" height="388" rx="19"/>
+    </clipPath>
+  </defs>
+  <rect width="1200" height="472" rx="24" fill="url(#field)"/>
+  <rect x="1" y="1" width="1198" height="470" rx="23" fill="none" stroke="#33524a"/>
+  <g clip-path="url(#plate)">
+    <rect x="646" y="42" width="510" height="388" fill="#102621"/>
+    <rect x="646" y="42" width="510" height="388" fill="url(#grid)"/>
+    <ellipse cx="956" cy="168" rx="320" ry="243" fill="url(#sky)"/>
+    <g fill="none" stroke="url(#arc)">
+      <ellipse cx="908" cy="221" rx="176" ry="141" stroke-opacity=".24"/>
+      <ellipse cx="908" cy="221" rx="144" ry="114" stroke-opacity=".36"/>
+      <ellipse cx="908" cy="221" rx="112" ry="89" stroke-opacity=".5"/>
+      <ellipse cx="908" cy="221" rx="79" ry="63" stroke-opacity=".77"/>
+      <path d="M625 344c98-8 148-39 202-55 63-19 139 2 212-29 54-23 91-68 145-69" stroke-opacity=".56"/>
+      <path d="M626 328c97-8 151-42 203-57 66-19 134 1 201-30 49-22 98-67 151-66" stroke-width="2"/>
+      <path d="M625 313c96-13 149-44 202-57 69-19 134-3 198-31 54-24 101-68 156-66" stroke-opacity=".53"/>
+    </g>
+    <g fill="#e3f8c4">
+      <circle cx="829" cy="271" r="4"/>
+      <circle cx="908" cy="221" r="5"/>
+      <circle cx="1030" cy="241" r="4"/>
+    </g>
+    <path d="M908 205v32m-16-16h32" stroke="#e3f8c4" stroke-opacity=".68"/>
+    <path d="M666 84h470M666 387h470" stroke="#a4d5be" stroke-opacity=".33"/>
+    <g fill="#c2e7d5" font-family="monospace" font-size="13" letter-spacing="2">
+      <text x="668" y="71">AV / FIG. 01</text>
+      <text x="1137" y="71" text-anchor="end">AIR &amp; TIME</text>
+      <text x="668" y="410">ATMOSPHERIC STUDY</text>
+      <text x="1137" y="410" text-anchor="end">ILLUSTRATION</text>
+    </g>
+  </g>
+  <rect x="646" y="42" width="510" height="388" rx="19" fill="none" stroke="#729b86" stroke-opacity=".62"/>
+  <g font-family="Arial, Helvetica, sans-serif">
+    <text x="57" y="91" fill="#a0daba" letter-spacing="4" font-size="19">AIR QUALITY / DAILY PLANNER</text>
+    <path d="M58 126h64" stroke="#cedf9e" stroke-width="3"/>
+    <text x="52" y="223" fill="#f3f6e8" font-size="76" font-weight="700">AeroVerde AI</text>
+    <text x="58" y="283" fill="#cfe9d8" font-size="29">See how the air changes.</text>
+    <text x="58" y="322" fill="#cfe9d8" font-size="29">Build a plan around it.</text>
+    <path d="M58 381h514" stroke="#729b86" stroke-opacity=".54"/>
+    <text x="58" y="412" fill="#b2cfbe" letter-spacing="2" font-size="16">MODELED FORECASTS  /  ENGLISH + HINDI</text>
+  </g>
+</svg>
