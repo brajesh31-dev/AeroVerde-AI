@@ -133,6 +133,8 @@ describe('ProfileForm', () => {
     await submit(user);
     await waitFor(() => {
       expect(minutes).toHaveAttribute('aria-invalid', 'true');
+      // Invalid submission focuses the summary on the next frame.
+      expect(screen.getByRole('alert')).toHaveFocus();
     });
     await user.clear(minutes);
     await user.type(minutes, '45');
