@@ -197,7 +197,6 @@ The Docker image serves the built React frontend and Express API together on Ren
 | [Changelog](CHANGELOG.md)                                 | Release changes                                         |
 | [Troubleshooting](TROUBLESHOOTING.md)                     | Diagnose local, hosted and provider failures            |
 | [License scope](LICENSE_SCOPE.md)                         | Original source, third-party notices and provider terms |
-| [Provenance](PROVENANCE.md)                               | Historical source licensing evidence                    |
 
 ## Limitations
 
@@ -213,4 +212,4 @@ See [Contributing](CONTRIBUTING.md), [Code of conduct](CODE_OF_CONDUCT.md) and [
 
 ## License
 
-[MIT](LICENSE). Copyright (c) 2026 Brajesh Kumar. Historical licensing evidence is preserved in [Provenance](PROVENANCE.md).
+[MIT](LICENSE). Copyright (c) 2026 Brajesh Kumar. See [license scope](LICENSE_SCOPE.md) for third-party and redistribution obligations.
