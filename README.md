@@ -161,26 +161,28 @@ The Docker image serves the built React frontend and Express API together on Ren
 
 ## Documentation
 
-| Resource                                                  | Purpose                                     |
-| --------------------------------------------------------- | ------------------------------------------- |
-| [Quick start](docs/QUICKSTART.md)                         | First run and credential-free checks        |
-| [Network boundaries](docs/NETWORK_BOUNDARIES.md)          | Provider boundaries and failure behavior    |
-| [Verification evidence](docs/VERIFICATION.md)             | Source, showcase and hosted revision checks |
-| [Architecture](docs/ARCHITECTURE.md)                      | System boundaries and data flow             |
-| [API reference](docs/API_REFERENCE.md)                    | API contracts                               |
-| [Environmental methodology](docs/ENVIRONMENTAL_METHOD.md) | Assumptions and calculation limits          |
-| [Deployment](docs/DEPLOYMENT.md)                          | Hosting and release checks                  |
-| [Configuration](docs/CONFIGURATION.md)                    | Runtime and optional AI                     |
-| [Testing](TESTING.md)                                     | Test strategy and historical baseline       |
-| [Accessibility](ACCESSIBILITY.md)                         | Accessible interactions                     |
-| [Security](SECURITY.md)                                   | Security model and reports                  |
-| [Privacy](PRIVACY.md)                                     | Consent and data handling                   |
-| [Code quality](CODE_QUALITY.md)                           | Engineering standards                       |
-| [Efficiency](EFFICIENCY.md)                               | Caching and performance                     |
-| [Problem alignment](PROBLEM_ALIGNMENT.md)                 | Product scope                               |
-| [Roadmap](ROADMAP.md)                                     | Planned improvements                        |
-| [Changelog](CHANGELOG.md)                                 | Release changes                             |
-| [Provenance](PROVENANCE.md)                               | Historical source licensing evidence        |
+| Resource                                                  | Purpose                                                 |
+| --------------------------------------------------------- | ------------------------------------------------------- |
+| [Quick start](docs/QUICKSTART.md)                         | First run and credential-free checks                    |
+| [Network boundaries](docs/NETWORK_BOUNDARIES.md)          | Provider boundaries and failure behavior                |
+| [Verification evidence](docs/VERIFICATION.md)             | Source, showcase and hosted revision checks             |
+| [Architecture](docs/ARCHITECTURE.md)                      | System boundaries and data flow                         |
+| [API reference](docs/API_REFERENCE.md)                    | API contracts                                           |
+| [Environmental methodology](docs/ENVIRONMENTAL_METHOD.md) | Assumptions and calculation limits                      |
+| [Deployment](docs/DEPLOYMENT.md)                          | Hosting and release checks                              |
+| [Configuration](docs/CONFIGURATION.md)                    | Runtime and optional AI                                 |
+| [Testing](TESTING.md)                                     | Test strategy and historical baseline                   |
+| [Accessibility](ACCESSIBILITY.md)                         | Accessible interactions                                 |
+| [Security](SECURITY.md)                                   | Security model and reports                              |
+| [Privacy](PRIVACY.md)                                     | Consent and data handling                               |
+| [Code quality](CODE_QUALITY.md)                           | Engineering standards                                   |
+| [Efficiency](EFFICIENCY.md)                               | Caching and performance                                 |
+| [Problem alignment](PROBLEM_ALIGNMENT.md)                 | Product scope                                           |
+| [Roadmap](ROADMAP.md)                                     | Planned improvements                                    |
+| [Changelog](CHANGELOG.md)                                 | Release changes                                         |
+| [Troubleshooting](TROUBLESHOOTING.md)                     | Diagnose local, hosted and provider failures            |
+| [License scope](LICENSE_SCOPE.md)                         | Original source, third-party notices and provider terms |
+| [Provenance](PROVENANCE.md)                               | Historical source licensing evidence                    |
 
 ## Limitations
 
