@@ -1,0 +1,39 @@
+name: Bug report
+description: Report an AeroVerde interface, setup, or API problem.
+title: '[Bug]: '
+body:
+  - type: markdown
+    attributes:
+      value: 'Use a synthetic profile and a city name, not a home address, precise coordinates, credentials, or health information. Report suspected security issues privately using SECURITY.md.'
+  - type: dropdown
+    id: surface
+    attributes:
+      label: Where did it happen?
+      options:
+        - Local application
+        - Hosted application
+        - GitHub Pages showcase
+        - Tests or build
+    validations:
+      required: true
+  - type: input
+    id: revision
+    attributes:
+      label: Version, commit, browser and language
+      placeholder: v1.0.1, Chromium, Hindi
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Steps using synthetic data
+      description: Include the selected screen or endpoint and whether optional Gemini processing was off.
+    validations:
+      required: true
+  - type: textarea
+    id: observation
+    attributes:
+      label: Expected and actual behavior
+      description: Include a redacted error code or screenshot if it helps.
+    validations:
+      required: true
