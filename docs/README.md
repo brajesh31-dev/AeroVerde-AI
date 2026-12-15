@@ -11,6 +11,8 @@ Use this index to find the document for the work you are doing. The [root README
 | Operating or deploying         | [Deployment](DEPLOYMENT.md)                          | [Verification evidence](VERIFICATION.md), [security policy](../SECURITY.md), and [privacy policy](../PRIVACY.md)    |
 | Redistributing or attributing  | [License scope](../LICENSE_SCOPE.md)                 | [MIT license](../LICENSE), [provenance](../PROVENANCE.md), and [authors](../AUTHORS.md)                             |
 
+Start a repository-wide maintenance review with the [repository checklist](REPOSITORY_REVIEW.md), which maps applicable requirements to existing files and identifies deliberate exclusions.
+
 ## Keeping these guides current
 
 When a public contract changes, update its reference, the affected walkthrough, and the relevant tests together. Treat modeled forecasts, app availability and health guidance as separate claims. Cite a verification run by exact revision rather than calling an older test result current. If a new guide would duplicate an existing one, add a section and point here instead.
