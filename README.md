@@ -17,6 +17,7 @@ The Render instance uses rule-based guidance without Gemini credentials. The sho
 - [Overview](#overview)
 - [Features](#features)
 - [Screenshots](#screenshots)
+- [Try it without a Gemini key](#try-it-without-a-gemini-key)
 - [Architecture](#architecture)
 - [Quick start](#quick-start)
 - [Configuration](#configuration)
@@ -54,6 +55,20 @@ The following URLs are published by the browser-and-showcase workflow after succ
 | [Hindi](https://brajesh31-dev.github.io/AeroVerde-AI/screenshots/desktop-hi.png)   | [Hindi](https://brajesh31-dev.github.io/AeroVerde-AI/screenshots/mobile-hi.png)   |
 
 [Capture source and workflow](https://brajesh31-dev.github.io/AeroVerde-AI/capture.json)
+
+## Try it without a Gemini key
+
+| Start here                                                          | What you can verify                                                                                                        |
+| ------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------- |
+| 🌿 [Static showcase](https://brajesh31-dev.github.io/AeroVerde-AI/) | Review the actual English and Hindi interface captures at desktop and mobile widths. The showcase does not have a backend. |
+| 🧪 [Local quick start](docs/QUICKSTART.md)                          | Build the app, test the health route, and verify the workspace using synthetic data without enabling Gemini.               |
+| 🛡️ [Privacy and network boundaries](docs/NETWORK_BOUNDARIES.md)     | See what goes to the forecast service, what may go to optional Gemini, and what stays in the app.                          |
+
+<p align="center">
+  <img src="https://brajesh31-dev.github.io/AeroVerde-AI/screenshots/desktop-en.png" alt="AeroVerde desktop dashboard before a location is selected, showing location search and the plan setup" width="720" />
+</p>
+
+No model key is required for the rule-based explanation, but a normal forecast still needs air-quality data. Use fictional inputs and keep optional AI consent off for a local preview. The [verification guide](docs/VERIFICATION.md) explains how to tell the source commit, live app version, and screenshot revision apart.
 
 ## Architecture
 
@@ -146,23 +161,26 @@ The Docker image serves the built React frontend and Express API together on Ren
 
 ## Documentation
 
-| Resource                                                  | Purpose                               |
-| --------------------------------------------------------- | ------------------------------------- |
-| [Architecture](docs/ARCHITECTURE.md)                      | System boundaries and data flow       |
-| [API reference](docs/API_REFERENCE.md)                    | API contracts                         |
-| [Environmental methodology](docs/ENVIRONMENTAL_METHOD.md) | Assumptions and calculation limits    |
-| [Deployment](docs/DEPLOYMENT.md)                          | Hosting and release checks            |
-| [Configuration](docs/CONFIGURATION.md)                    | Runtime and optional AI               |
-| [Testing](TESTING.md)                                     | Test strategy and historical baseline |
-| [Accessibility](ACCESSIBILITY.md)                         | Accessible interactions               |
-| [Security](SECURITY.md)                                   | Security model and reports            |
-| [Privacy](PRIVACY.md)                                     | Consent and data handling             |
-| [Code quality](CODE_QUALITY.md)                           | Engineering standards                 |
-| [Efficiency](EFFICIENCY.md)                               | Caching and performance               |
-| [Problem alignment](PROBLEM_ALIGNMENT.md)                 | Product scope                         |
-| [Roadmap](ROADMAP.md)                                     | Planned improvements                  |
-| [Changelog](CHANGELOG.md)                                 | Release changes                       |
-| [Provenance](PROVENANCE.md)                               | Historical source licensing evidence  |
+| Resource                                                  | Purpose                                     |
+| --------------------------------------------------------- | ------------------------------------------- |
+| [Quick start](docs/QUICKSTART.md)                         | First run and credential-free checks        |
+| [Network boundaries](docs/NETWORK_BOUNDARIES.md)          | Provider boundaries and failure behavior    |
+| [Verification evidence](docs/VERIFICATION.md)             | Source, showcase and hosted revision checks |
+| [Architecture](docs/ARCHITECTURE.md)                      | System boundaries and data flow             |
+| [API reference](docs/API_REFERENCE.md)                    | API contracts                               |
+| [Environmental methodology](docs/ENVIRONMENTAL_METHOD.md) | Assumptions and calculation limits          |
+| [Deployment](docs/DEPLOYMENT.md)                          | Hosting and release checks                  |
+| [Configuration](docs/CONFIGURATION.md)                    | Runtime and optional AI                     |
+| [Testing](TESTING.md)                                     | Test strategy and historical baseline       |
+| [Accessibility](ACCESSIBILITY.md)                         | Accessible interactions                     |
+| [Security](SECURITY.md)                                   | Security model and reports                  |
+| [Privacy](PRIVACY.md)                                     | Consent and data handling                   |
+| [Code quality](CODE_QUALITY.md)                           | Engineering standards                       |
+| [Efficiency](EFFICIENCY.md)                               | Caching and performance                     |
+| [Problem alignment](PROBLEM_ALIGNMENT.md)                 | Product scope                               |
+| [Roadmap](ROADMAP.md)                                     | Planned improvements                        |
+| [Changelog](CHANGELOG.md)                                 | Release changes                             |
+| [Provenance](PROVENANCE.md)                               | Historical source licensing evidence        |
 
 ## Limitations
 
