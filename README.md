@@ -1,16 +1,28 @@
+<p align="center">
+  <img src="assets/branding/readme-cover.svg" width="1200" alt="AeroVerde AI: modeled air-quality forecasts and a daily planner in English and Hindi" />
+</p>
+
 # AeroVerde AI
 
-![AeroVerde AI — Intelligent Air Quality and Sustainable Living](assets/branding/banner.svg)
+**See how the air changes. Build a plan around it.** AeroVerde brings together hourly air-quality forecasts and a bilingual household planner. The forecast and calculations come from the same deterministic pipeline whether you use the built-in explanation or opt in to Gemini.
+
+<p align="center">
+  <a href="https://aeroverde-ai.onrender.com/"><strong>Open the app ↗</strong></a>
+  &nbsp;·&nbsp;
+  <a href="#screenshots"><strong>Explore the interface</strong></a>
+  &nbsp;·&nbsp;
+  <a href="docs/QUICKSTART.md"><strong>Run it locally</strong></a>
+  &nbsp;·&nbsp;
+  <a href="docs/README.md"><strong>Read the docs</strong></a>
+</p>
 
 [![CI](https://github.com/brajesh31-dev/AeroVerde-AI/actions/workflows/ci.yml/badge.svg)](https://github.com/brajesh31-dev/AeroVerde-AI/actions/workflows/ci.yml) [![CodeQL](https://github.com/brajesh31-dev/AeroVerde-AI/actions/workflows/codeql.yml/badge.svg)](https://github.com/brajesh31-dev/AeroVerde-AI/actions/workflows/codeql.yml) [![Browser and showcase](https://github.com/brajesh31-dev/AeroVerde-AI/actions/workflows/browser-smoke.yml/badge.svg)](https://github.com/brajesh31-dev/AeroVerde-AI/actions/workflows/browser-smoke.yml) [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
-**Understand your air. Plan your day.**
+| 🌿 Read the forecast                                                 | 🗓️ Compare the day                                                                              | 🔒 Choose the explanation                                                                             |
+| -------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------- |
+| Inspect modeled particulate levels and see when a forecast is stale. | Compare lower- and higher-pollution windows, then explore a household plan in English or Hindi. | Start with built-in guidance. Gemini is optional, and using it does not change the calculated values. |
 
-Maintained by [Brajesh Kumar](https://brajesh31.com/) ([brajesh31-dev](https://github.com/brajesh31-dev), brajesh31).
-
-[Full application](https://aeroverde-ai.onrender.com/) · [Project showcase](https://brajesh31-dev.github.io/AeroVerde-AI/) · [API health](https://aeroverde-ai.onrender.com/api/health) · [Releases](https://github.com/brajesh31-dev/AeroVerde-AI/releases)
-
-The Render instance uses rule-based guidance without Gemini credentials. The showcase and screenshots are generated from a successful browser workflow; consult Actions for their current deployment status.
+The hosted app runs without Gemini. Air-quality values are **modeled estimates**, not official station readings or medical advice. Maintained by [Brajesh Kumar](https://brajesh31.com/) · [Project showcase](https://brajesh31-dev.github.io/AeroVerde-AI/) · [API health](https://aeroverde-ai.onrender.com/api/health) · [Releases](https://github.com/brajesh31-dev/AeroVerde-AI/releases)
 
 ## Contents
 
@@ -47,14 +59,21 @@ AeroVerde AI combines modeled air-quality forecasts, indicative particulate-base
 
 ## Screenshots
 
-The following URLs are published by the browser-and-showcase workflow after successful Chromium checks. They use the actual built React interface, without invented readings or personal profiles.
+The real app, at desktop and mobile widths. These captures come from Chromium CI with no location selected and no Gemini key. The hero above is original vector artwork, not a forecast.
 
-| Desktop                                                                            | Mobile                                                                            |
-| ---------------------------------------------------------------------------------- | --------------------------------------------------------------------------------- |
-| [English](https://brajesh31-dev.github.io/AeroVerde-AI/screenshots/desktop-en.png) | [English](https://brajesh31-dev.github.io/AeroVerde-AI/screenshots/mobile-en.png) |
-| [Hindi](https://brajesh31-dev.github.io/AeroVerde-AI/screenshots/desktop-hi.png)   | [Hindi](https://brajesh31-dev.github.io/AeroVerde-AI/screenshots/mobile-hi.png)   |
+<table>
+  <thead>
+    <tr><th>Desktop · English</th><th>Mobile · Hindi</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><a href="https://brajesh31-dev.github.io/AeroVerde-AI/screenshots/desktop-en.png"><img src="https://brajesh31-dev.github.io/AeroVerde-AI/screenshots/desktop-en.png" width="660" alt="AeroVerde desktop interface in English before a location is selected" /></a></td>
+      <td><a href="https://brajesh31-dev.github.io/AeroVerde-AI/screenshots/mobile-hi.png"><img src="https://brajesh31-dev.github.io/AeroVerde-AI/screenshots/mobile-hi.png" width="235" alt="AeroVerde mobile interface in Hindi before a location is selected" /></a></td>
+    </tr>
+  </tbody>
+</table>
 
-[Capture source and workflow](https://brajesh31-dev.github.io/AeroVerde-AI/capture.json)
+[Desktop in Hindi](https://brajesh31-dev.github.io/AeroVerde-AI/screenshots/desktop-hi.png) · [Mobile in English](https://brajesh31-dev.github.io/AeroVerde-AI/screenshots/mobile-en.png) · [Capture revision and workflow](https://brajesh31-dev.github.io/AeroVerde-AI/capture.json)
 
 ## Try it without a Gemini key
 
@@ -63,10 +82,6 @@ The following URLs are published by the browser-and-showcase workflow after succ
 | 🌿 [Static showcase](https://brajesh31-dev.github.io/AeroVerde-AI/) | Review the actual English and Hindi interface captures at desktop and mobile widths. The showcase does not have a backend. |
 | 🧪 [Local quick start](docs/QUICKSTART.md)                          | Build the app, test the health route, and verify the workspace using synthetic data without enabling Gemini.               |
 | 🛡️ [Privacy and network boundaries](docs/NETWORK_BOUNDARIES.md)     | See what goes to the forecast service, what may go to optional Gemini, and what stays in the app.                          |
-
-<p align="center">
-  <img src="https://brajesh31-dev.github.io/AeroVerde-AI/screenshots/desktop-en.png" alt="AeroVerde desktop dashboard before a location is selected, showing location search and the plan setup" width="720" />
-</p>
 
 No model key is required for the rule-based explanation, but a normal forecast still needs air-quality data. Use fictional inputs and keep optional AI consent off for a local preview. The [verification guide](docs/VERIFICATION.md) explains how to tell the source commit, live app version, and screenshot revision apart.
 
