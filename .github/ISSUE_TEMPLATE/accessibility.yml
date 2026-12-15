@@ -1,0 +1,31 @@
+name: Accessibility report
+description: Report a barrier in navigation, language, focus, or status announcements.
+title: '[Accessibility]: '
+body:
+  - type: input
+    id: environment
+    attributes:
+      label: Device, browser, language and assistive technology
+      placeholder: Android, Chrome, Hindi, TalkBack
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Affected behavior
+      options:
+        - Keyboard or focus
+        - Status announcement
+        - Zoom, reflow or touch input
+        - Language or reading order
+        - Visual contrast
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: What were you trying to do?
+      description: Include the steps, what happened, and what you expected. Use fictional household details and omit private data.
+    validations:
+      required: true
