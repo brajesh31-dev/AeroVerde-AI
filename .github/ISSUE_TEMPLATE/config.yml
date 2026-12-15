@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Private security reporting instructions
+    url: https://github.com/brajesh31-dev/AeroVerde-AI/blob/main/SECURITY.md
+    about: Follow the security policy instead of posting a vulnerability or credentials publicly.
+  - name: Support and safe reporting
+    url: https://github.com/brajesh31-dev/AeroVerde-AI/blob/main/SUPPORT.md
+    about: Read what information is useful and what to keep out of a public report.
