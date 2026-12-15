@@ -9,7 +9,7 @@ Use this index to find the document for the work you are doing. The [root README
 | Reviewing environmental claims | [Environmental methodology](ENVIRONMENTAL_METHOD.md) | [Scope and limitations](../DISCLAIMER.md), and [problem alignment](../PROBLEM_ALIGNMENT.md)                         |
 | Developing or testing          | [Contributing](../CONTRIBUTING.md)                   | [Testing](../TESTING.md), [code quality](../CODE_QUALITY.md), and [efficiency](../EFFICIENCY.md)                    |
 | Operating or deploying         | [Deployment](DEPLOYMENT.md)                          | [Verification evidence](VERIFICATION.md), [security policy](../SECURITY.md), and [privacy policy](../PRIVACY.md)    |
-| Redistributing or attributing  | [License scope](../LICENSE_SCOPE.md)                 | [MIT license](../LICENSE), [provenance](../PROVENANCE.md), and [authors](../AUTHORS.md)                             |
+| Redistributing or attributing  | [License scope](../LICENSE_SCOPE.md)                 | [MIT license](../LICENSE) and [authors](../AUTHORS.md)                                                              |
 
 Start a repository-wide maintenance review with the [repository checklist](REPOSITORY_REVIEW.md), which maps applicable requirements to existing files and identifies deliberate exclusions.
 
